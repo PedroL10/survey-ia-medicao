@@ -1,0 +1,35 @@
+id,pergunta,resposta,minha_categoria
+2,D1,Otimizar entregas e qualidade,Velocidade / ganho de tempo
+3,D1,A otimização do tempo.,Velocidade / ganho de tempo
+4,D1,Economizar tempo e evitar trabalho manual repetitivo.,Tarefas repetitivas / automação
+6,D1,Eficiência e qualidade de código,Qualidade do código
+8,D1,"Acelerar o processo no geral, evitar ter que ficar escrevendo coisas mais basicas para focar na ideia.",Velocidade / ganho de tempo
+10,D1,Agilidade.,Velocidade / ganho de tempo
+12,D1,"Velocidade de implementação, busca de fontes, validação, processos repetitivos, análise de dados",Velocidade / ganho de tempo
+13,D1,Acelerar o desenvolvimento e apoiar nas decisões,Velocidade / ganho de tempo
+14,D1,"Redução de tempo para conclusão de uma tarefa, código mais enxuto, execução de tarefas repetitivas e passíveis de erro.",Velocidade / ganho de tempo
+15,D1,Tirar ideias do papel e lidar com partes chatas,Tarefas repetitivas / automação
+18,D1,"Rapidez na entrega, aprendizado constante e pesquisas mais centralizadas.",Velocidade / ganho de tempo
+21,D1,"A velocidade com que mudanças de última hora podem ser implementadas, demandas surpresas podem ser resolvidas no mesmo dia",Velocidade / ganho de tempo
+26,D1,"O principal beneficio é a facilidade na IA de realizar tarefas repetitivas com o código, como quando você precisa realizar a mesma tarefa em várias partes do code.",Tarefas repetitivas / automação
+29,D1,Celeridade,Velocidade / ganho de tempo
+30,D1,Ganho de tempo,Velocidade / ganho de tempo
+31,D1,Automação para correção de bugs e tasks de baixa e media complexidade,Tarefas repetitivas / automação
+33,D1,"Rapidez, confiabilidade de estar certo, ele vê problemas que serão gerados que a gente não veria.",Velocidade / ganho de tempo
+3,D2,Segurança.,Segurança / vazamento de dados
+4,D2,"A IA pode delirar as vezes, importante validar as coisas.",Código incorreto / alucinação
+6,D2,"Mal entendimento da regra de negócio, ausência de contexto completo",Falta de contexto / requisito mal entendido
+8,D2,Não ser claro no que é realmente para ser feito e a solução não atender a necessidade.,Falta de contexto / requisito mal entendido
+10,D2,"Perder as rédeas do código, em caso de aceite sem revisão.",Confiança excessiva / aceitar sem revisar
+12,D2,Segurança,Segurança / vazamento de dados
+13,D2,Percebo o problema de vazar segredos ou informações estratégicas da empresa assim como a dependência desses modelos pra evolução do trabalho,Segurança / vazamento de dados
+14,D2,Aplicações em produção com maior vulnerabilidade e perda de proficiência por parte dos programadores pela redução de esforço técnico.,Dependência / perda de aprendizado
+15,D2,"As vzs ele alucinação e acessa coisas sem eu ter dado permissão, banco de dados apis etc",Código incorreto / alucinação
+16,D2,Códigos mau feitos,Código incorreto / alucinação
+18,D2,"Confiar 100% no que recebe e deixar de aprender, porque buscar respostas prontas acaba sendo atrativo.   O ideal é sempre conferir e usar de fato como auxílio, tanto pra maximizar entregas quanto pra aprender.",Dependência / perda de aprendizado
+21,D2,"Overengeering, sempre faz código fora do escopo original",Falta de contexto / requisito mal entendido
+26,D2,O maior risco é a pessoa ficar refém de uma plataforma feita para auxílio e tornar aquilo em seu objeto único de trabalho.,Dependência / perda de aprendizado
+29,D2,Confiança,Confiança excessiva / aceitar sem revisar
+30,D2,Falta de critério para algumas áreas de segurança,Segurança / vazamento de dados
+31,D2,redução de pessoas nos times,Impacto no emprego
+33,D2,"O custo, é alto.",Custo

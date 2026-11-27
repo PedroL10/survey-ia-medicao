@@ -1,0 +1,35 @@
+id,pergunta,codificador1,codificador2,final
+2,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+3,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+4,D1,Tarefas repetitivas / automação,Velocidade / ganho de tempo,Tarefas repetitivas / automação
+6,D1,Qualidade do código,Qualidade do código,Qualidade do código
+8,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+10,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+12,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+13,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+14,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+15,D1,Tarefas repetitivas / automação,Tarefas repetitivas / automação,Tarefas repetitivas / automação
+18,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+21,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+26,D1,Tarefas repetitivas / automação,Tarefas repetitivas / automação,Tarefas repetitivas / automação
+29,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+30,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+31,D1,Tarefas repetitivas / automação,Tarefas repetitivas / automação,Tarefas repetitivas / automação
+33,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+3,D2,Segurança / vazamento de dados,Segurança / vazamento de dados,Segurança / vazamento de dados
+4,D2,Código incorreto / alucinação,Código incorreto / alucinação,Código incorreto / alucinação
+6,D2,Falta de contexto / requisito mal entendido,Falta de contexto / requisito mal entendido,Falta de contexto / requisito mal entendido
+8,D2,Falta de contexto / requisito mal entendido,Falta de contexto / requisito mal entendido,Falta de contexto / requisito mal entendido
+10,D2,Confiança excessiva / aceitar sem revisar,Confiança excessiva / aceitar sem revisar,Confiança excessiva / aceitar sem revisar
+12,D2,Segurança / vazamento de dados,Segurança / vazamento de dados,Segurança / vazamento de dados
+13,D2,Segurança / vazamento de dados,Segurança / vazamento de dados,Segurança / vazamento de dados
+14,D2,Dependência / perda de aprendizado,Segurança / vazamento de dados,Dependência / perda de aprendizado
+15,D2,Código incorreto / alucinação,Código incorreto / alucinação,Código incorreto / alucinação
+16,D2,Código incorreto / alucinação,Código incorreto / alucinação,Código incorreto / alucinação
+18,D2,Dependência / perda de aprendizado,Dependência / perda de aprendizado,Dependência / perda de aprendizado
+21,D2,Falta de contexto / requisito mal entendido,Código incorreto / alucinação,Falta de contexto / requisito mal entendido
+26,D2,Dependência / perda de aprendizado,Dependência / perda de aprendizado,Dependência / perda de aprendizado
+29,D2,Confiança excessiva / aceitar sem revisar,Confiança excessiva / aceitar sem revisar,Confiança excessiva / aceitar sem revisar
+30,D2,Segurança / vazamento de dados,Segurança / vazamento de dados,Segurança / vazamento de dados
+31,D2,Impacto no emprego,Impacto no emprego,Impacto no emprego
+33,D2,Custo,Custo,Custo

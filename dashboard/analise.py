@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import itertools
 import math
+import re
 import unicodedata
 
 import numpy as np
@@ -113,6 +114,50 @@ def mapear_colunas(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
     return df.rename(columns=renomear), nao_mapeadas
 
 
+# Data/hora do commit do protocolo (Parte 1) no GitHub. Duas respostas são anteriores a ele e foram
+# mantidas (ver desvio 3 em metodologia_desvios.md).
+PRE_REGISTRO = pd.Timestamp("2026-11-13 18:55:23")
+
+
+def ler_carimbo(serie: pd.Series) -> pd.Series:
+    """Lê "2026/11/13 3:41:45 PM GMT-3" (Forms em inglês) ou "13/11/2026 15:41:45" (pt-BR), em horário de Brasília."""
+    s = serie.astype(str).str.replace(r"\s*GMT[-+]\d+$", "", regex=True)
+    t = pd.to_datetime(s, format="%Y/%m/%d %I:%M:%S %p", errors="coerce")
+    return t.fillna(pd.to_datetime(s, format="%d/%m/%Y %H:%M:%S", errors="coerce"))
+
+
+NUMEROS = {"um": 1, "uma": 1, "dois": 2, "duas": 2, "tres": 3, "quatro": 4, "cinco": 5, "seis": 6,
+           "sete": 7, "oito": 8, "nove": 9, "dez": 10}
+
+
+def ler_anos(v) -> float:
+    """A2 veio como texto livre ("2 anos e 8 mêses", "dois anos", "Menos de 1 ano", "4 anos e meio")."""
+    if pd.isna(v):
+        return np.nan
+    t = norm(v).replace(",", ".")
+    if t.startswith("menos de 1"):
+        return 0.5
+    for palavra, n in NUMEROS.items():
+        t = re.sub(rf"\b{palavra}\b", str(n), t)
+    nums = re.findall(r"\d+(?:\.\d+)?", t)
+    if not nums:
+        return np.nan
+    anos = float(nums[0])
+    if "mes" in t and len(nums) > 1:
+        anos += float(nums[1]) / 12
+    elif "meio" in t:
+        anos += 0.5
+    return anos
+
+
+def canonico(serie: pd.Series, escala: list[str], extra: dict | None = None) -> pd.Series:
+    """Troca variações de grafia do formulário (sem acento, sem ponto) pelo rótulo do protocolo."""
+    chave = lambda x: norm(x).replace(".", "")
+    mapa = {chave(o): o for o in escala}
+    mapa.update(extra or {})
+    return serie.map(lambda v: mapa.get(chave(v), str(v).strip()) if pd.notna(v) else np.nan)
+
+
 def faixa_experiencia(anos: pd.Series) -> pd.Series:
     return pd.cut(anos, bins=[-0.01, 1.999, 4.999, 9.999, np.inf], labels=FAIXAS)
 
@@ -129,14 +174,28 @@ def preparar(bruto: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
                 "C11", "D1", "D2", *LIKERT_COLS]:
         if col not in df.columns:
             df[col] = np.nan
-    df["ts"] = pd.to_datetime(df.get("ts"), dayfirst=True, errors="coerce")
+    df["ts"] = ler_carimbo(df["ts"])
 
-    df["consentiu"] = df["T0"].map(lambda v: norm(v).startswith("li e concordo") if pd.notna(v) else False)
+    # O export não traz a pergunta T0: o termo foi exibido no formulário, mas sem aceite obrigatório
+    # registrado. Sem a coluna, o envio voluntário é tratado como consentimento (ver desvio 4).
+    if df["T0"].notna().any():
+        df["consentiu"] = df["T0"].map(lambda v: norm(v).startswith("li e concordo") if pd.notna(v) else False)
+    else:
+        df["consentiu"] = True
     df["profissional"] = df["A1"].map(lambda v: norm(v) == "sim" if pd.notna(v) else False)
     df["aluno_turma"] = df["A8"].map(lambda v: norm(v) == "sim" if pd.notna(v) else False)
     df["usa_ia"] = df["B1"].map(lambda v: norm(v) == "sim" if pd.notna(v) else False)
 
-    df["anos"] = pd.to_numeric(df["A2"].astype(str).str.replace(",", "."), errors="coerce")
+    df["A4"] = canonico(df["A4"], ESCALA_A4)
+    df["A5"] = canonico(df["A5"], ESCALA_A5 + ["Não sei"])
+    df["B5"] = canonico(df["B5"], ["Sim, permite o uso", "Sim, restringe ou proíbe o uso", "Não tem política", "Não sei"])
+    df["B2"] = canonico(df["B2"], ESCALA_B2)
+    df["C11"] = canonico(df["C11"], ESCALA_C11)
+    df["A6"] = canonico(df["A6"], ["Empresa de produto de software", "Consultoria/ serviços de TI", "Startup",
+                                   "Setor público", "Empresa de outro setor (TI interna)"])
+    df["A7"] = canonico(df["A7"], ["Back-end", "Front-end", "Full stack", "QA / Testes", "Dados / Engenharia de dados"],
+                        {"backend": "Back-end", "frontend": "Front-end", "fullstack": "Full stack"})
+    df["anos"] = df["A2"].map(ler_anos)
     df["faixa"] = faixa_experiencia(df["anos"])
     df["nivel_n"] = _ordinal(df["A4"], ESCALA_A4)
     df["porte_n"] = _ordinal(df["A5"], ESCALA_A5)
@@ -218,7 +277,7 @@ def explodir_multipla(serie: pd.Series) -> pd.DataFrame:
     """Conta opções de perguntas de caixa de seleção (separadas por vírgula)."""
     s = serie.dropna()
     n = len(s)
-    itens = s.str.split(r",\s*(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])", regex=True).explode().str.strip()
+    itens = s.str.split(r";|,\s*(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])", regex=True).explode().str.strip()
     cont = itens.value_counts()
     out = pd.DataFrame({"n": cont, "%": cont / n})
     out["margem (±)"] = [margem_erro(n, p) for p in out["%"]]

@@ -166,8 +166,8 @@ def cartao_teste(titulo, teste, estat, p, p_holm, efeito, interp, n, decisao_ext
                    ("n", str(n)), ("Margem de erro", pp_(an.margem_erro(n)))]
         st.markdown(
             '<div style="display:grid;grid-template-columns:repeat(7,auto);gap:4px 22px;margin:4px 0 8px">'
-            + "".join(f'<div><div style="font-size:.78rem;color:#616e7c">{r}</div>'
-                      f'<div style="font-size:1.15rem;font-weight:600;color:#1f2933">{v}</div></div>'
+            + "".join(f'<div><div style="font-size:.78rem;opacity:.7">{r}</div>'
+                      f'<div style="font-size:1.15rem;font-weight:600">{v}</div></div>'
                       for r, v in celulas) + "</div>", unsafe_allow_html=True)
         st.markdown(("✅ **Rejeita H0** " if sig else "⬜ **Não rejeita H0** ")
                     + f"(α = 0,05 após correção de Holm). Efeito {interp}. {decisao_extra}")
@@ -328,10 +328,10 @@ with abas[2]:
         r = R[k]
         if not r.get("ok"):
             resumo.append({"QP": qp, "Hipótese": k, "Descrição": desc, "Teste": teste, "n": "—",
-                           "p": "—", "p (Holm)": "—", "Efeito": "dados insuficientes", "Decisão": "—"})
+                           "p": "—", "p (Holm)": "—", "Efeito": "não testável (ver desvios)", "Decisão": "—"})
             continue
         n = r.get("n", r.get("n1", 0) + r.get("n2", 0))
-        resumo.append({"QP": qp, "Hipótese": k, "Descrição": desc, "Teste": teste, "n": n,
+        resumo.append({"QP": qp, "Hipótese": k, "Descrição": desc, "Teste": teste, "n": str(n),
                        "p": fmt_p(r["p"]), "p (Holm)": fmt_p(r["p_holm"]),
                        "Efeito": f"{ef_nome} = {num(r[ef_chave])}",
                        "Decisão": "Rejeita H0" if r["p_holm"] < ALFA else "Não rejeita H0"})
@@ -452,7 +452,10 @@ with abas[2]:
         c2.dataframe(tab, width="stretch")
         c2.caption("Respostas “Não sei” no porte ficam fora deste teste.")
     else:
-        st.warning("H4a: dados insuficientes.")
+        st.warning("H4a não testável: todas as respostas válidas usam IA (a variável “adoção” não varia), "
+                   "então a tabela de contingência tem uma única linha. Ver desvio na aba Metodologia.")
+        st.dataframe(pd.crosstab(validos["usa_ia"].map({True: "Usa IA", False: "Não usa"}), validos["A5"]),
+                     width="stretch")
 
     r = R["H4b"]
     if r.get("ok"):
@@ -469,7 +472,9 @@ with abas[2]:
                           yaxis=dict(range=[0.8, 5.2], gridcolor="#eee"))
         st.plotly_chart(fig, width="stretch")
     else:
-        st.warning("H4b: dados insuficientes.")
+        st.warning("H4b não testável: menos de 2 respondentes no grupo “restringe / não há / não sabe”. "
+                   "Ver desvio na aba Metodologia.")
+        barras_h(an.proporcoes(usuarios["B5"]), "Política de IA da empresa (usuários)")
 
 # ---- 4. Confiabilidade --------------------------------------------------------------
 with abas[3]:
@@ -502,6 +507,8 @@ with abas[4]:
         k = an.cohen_kappa(cod["codificador1"], cod["codificador2"])
         st.metric("Concordância entre codificadores (kappa de Cohen)", num(k) if not np.isnan(k) else "—",
                   help="Meta do protocolo: ≥ 0,60")
+        st.warning("ALERTA: o codificador 2 foi uma IA (Claude), porque o trabalho foi feito por um único integrante. "
+                   "O codificador 1 é humano; nas divergências, prevalece a categoria do codificador humano.")
         for perg, titulo in [("D1", "Principal benefício"), ("D2", "Principal problema ou risco")]:
             s = cod.loc[cod["pergunta"] == perg, "final"]
             if len(s):

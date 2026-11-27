@@ -1,29 +1,41 @@
 ## Metodologia
 
-**Protocolo pré-registrado:** `protocolo/Protocolo_Survey_Parte1.pdf`, registrado por commit neste repositório antes da primeira resposta da amostra.
+**Protocolo pré-registrado:** `protocolo/Protocolo_Survey_Parte1.pdf`, registrado por commit neste repositório em 13/11/2026 às 18:55. Duas respostas são anteriores ao commit (ver desvio 3).
 
 **Objetivo (GQM).** Analisar o uso de assistentes de IA para programação com o propósito de caracterizar e avaliar, com respeito à produtividade percebida, à qualidade percebida do código gerado e à confiança no assistente, do ponto de vista de desenvolvedores de software profissionais, no contexto do mercado brasileiro.
 
 **Instrumento.** Google Forms, 7 seções com saltos condicionais, sem coleta de e-mail. Construtos medidos por múltiplos itens Likert de 5 pontos (escala ordinal): Produtividade percebida (PP, 4 itens, 1 invertido), Qualidade percebida (QL, 3 itens, 1 invertido) e Confiança (CF, 3 itens). Linhas da grade em ordem aleatória, com um item de atenção.
 
-**Amostragem.** Não probabilística, por conveniência e bola de neve (LinkedIn, grupos de desenvolvedores, contatos profissionais). Por isso, a margem de erro é relatada como referência de precisão, e não como garantia de representatividade.
+**Amostragem.** Não probabilística, por conveniência e bola de neve (WhatsApp e comunidades de desenvolvedores no Reddit; ver desvio 2). Por isso, a margem de erro é relatada como referência de precisão, e não como garantia de representatividade.
 
 **Limpeza.** Descartes aplicados na ordem: sem consentimento → fora da população → aluno da disciplina → falha na atenção → resposta em linha reta → duplicata. Cada resposta descartada é contada uma vez, pelo primeiro critério.
 
-**Análise.** Escore do construto = mediana dos itens (invertidos recodificados como 6 − x). Testes não paramétricos (Kruskal-Wallis com pós-teste de Dunn, Spearman, χ² com Fisher quando necessário, Mann-Whitney), tamanhos de efeito (ε², ρ, V de Cramér, r e δ de Cliff) e correção de Holm-Bonferroni sobre a família H2, H3a, H3b, H4a e H4b. Margem de erro: e = 1,96 · √(p(1 − p)/n).
+**Análise.** Escore do construto = mediana dos itens (invertidos recodificados como 6 − x). Testes não paramétricos (Kruskal-Wallis com pós-teste de Dunn, Spearman, χ² com Fisher quando necessário, Mann-Whitney), tamanhos de efeito (ε², ρ, V de Cramér, r e δ de Cliff) e correção de Holm-Bonferroni sobre a família de testes realizados (H2, H3a e H3b; H4a e H4b não foram testáveis, ver desvios 8 e 9). Margem de erro: e = 1,96 · √(p(1 − p)/n).
 
 ## Desvios em relação ao protocolo
 
 | # | O que mudou | Por quê | Impacto |
 |---|---|---|---|
-| 1 | *[preencher durante/depois da coleta]* | | |
-
-> Registrar aqui qualquer diferença entre o planejado e o executado: período de coleta prorrogado, faixas de experiência fundidas, opções do formulário alteradas, testes trocados, número final de respostas abaixo da meta etc.
+| 1 | **Amostra final de 20 respostas válidas** (33 recebidas), contra a meta de 100 e o mínimo de 50 do protocolo e do enunciado. | A coleta foi encerrada em 27/11 por falta de tempo. O trabalho foi feito por um único integrante, porque os demais deixaram de participar. | Margem de erro de ±21,9 p.p. (pior caso), contra os ±13,9 p.p. previstos para n = 50. Baixo poder estatístico: só efeitos grandes poderiam ser detectados. Os resultados são **exploratórios**. |
+| 2 | **Período e canais de coleta**: 2 respostas em 13/11/2026 (link enviado por WhatsApp às 15:39) e as demais de 26/11/2026 às 17:03 até 27/11/2026 às 09:33 (horário de Brasília). Divulgação por WhatsApp e no Reddit (r/programacao, r/ProgramadoresBrasil e r/brdev), em vez de LinkedIn e grupos de desenvolvedores. Evidências na pasta `evidencias/`. | Mesmo motivo do item 1. O Reddit permitiu alcançar desenvolvedores fora da rede pessoal em pouco tempo. | Coleta concentrada em menos de 24 horas. No Reddit, a autosseleção é forte: responde quem se interessa por IA, o que pode inflar a percepção positiva. |
+| 3 | **Duas respostas são anteriores ao commit do protocolo** (13/11 às 15:41 e 15:45; o commit é de 13/11 às 18:55) e **foram mantidas na amostra**. O protocolo afirmava que nenhuma resposta da amostra havia sido coletada antes do commit. | O formulário foi enviado a dois desenvolvedores conhecidos logo após ser criado. As respostas são de pessoas reais da população-alvo, e o instrumento não mudou entre essas respostas e o commit. | As duas passaram pelos mesmos critérios de limpeza: uma (id 1) foi descartada por falhar no item de atenção, e a outra (id 2) é válida. Trata-se de uma violação da regra de pré-registro, declarada aqui. Sem a id 2, n = 19 e os resultados não mudam (H3a continua sendo a única significativa). |
+| 4 | **Não houve aceite obrigatório do termo de consentimento (T0)**, e o export não tem essa coluna. O protocolo previa que só avançaria quem marcasse "Li e concordo". | O termo foi apresentado no formulário, mas sem pergunta obrigatória de aceite. | O envio voluntário do formulário, depois da exibição do termo, foi tratado como consentimento. Nenhuma resposta foi descartada por esse critério. É uma fragilidade ética declarada. Os dados são anônimos (não há e-mail, nome ou IP). |
+| 5 | **A2 (anos de experiência) foi coletada como texto livre**, e não como número. | Configuração do campo no formulário. Houve respostas como "2 anos e 8 mêses", "dois anos" e "Menos de 1 ano". | Foi feita uma conversão automática (por exemplo: "menos de 1 ano" = 0,5; "x anos e y meses" = x + y/12; "e meio" = +0,5). A escala de razão foi mantida. |
+| 6 | **Rótulos das opções diferentes do protocolo** (sem acento, como "Junior" e "nao sei", e "500 a 4999" sem ponto). Múltipla escolha separada por ";". | Digitação das opções no formulário. | Os rótulos foram padronizados para os do protocolo antes da análise. Não há impacto no conteúdo. |
+| 7 | **Faixas de experiência fundidas em 2 grupos** (< 5 anos, n = 13; ≥ 5 anos, n = 7). | Regra do próprio protocolo: faixas com n < 10 são fundidas com as adjacentes. | O H2 passou a ser um Kruskal-Wallis com 2 grupos (equivalente a um Mann-Whitney). A correlação de Spearman entre anos e PP aparece como análise complementar. |
+| 8 | **H4a (adoção × porte) não foi testada.** | Nenhum respondente marcou B1 = não: todas as respostas válidas usam IA, então a adoção não varia. | A QP4 fica sem resposta inferencial sobre adoção. Só a distribuição descritiva é relatada. |
+| 9 | **H4b (PP × política de IA) não foi testada.** | 19 dos 20 válidos dizem que a empresa permite IA, e só 1 respondeu "Não sei". | A QP4 fica sem resposta inferencial sobre política. A correção de Holm foi aplicada a 3 testes (H2, H3a e H3b), e não a 5. |
+| 10 | **Codificação das abertas com um único codificador humano.** O codificador 1 é o integrante, e ALERTA: o codificador 2 foi uma IA (Claude), que codificou de forma independente. Não houve terceiro integrante para o consenso previsto no protocolo. | Só havia um integrante disponível. | Kappa de Cohen = 0,89 (0,86 em D1 e 0,86 em D2), acima da meta de 0,60. Nas 3 divergências (id 4 em D1, ids 14 e 21 em D2), a categoria final é a do codificador humano. O livro de códigos foi adaptado às respostas: 3 categorias para D1 e 7 para D2. |
+| 11 | **O pré-teste não foi registrado na tabela do protocolo** (a tabela ficou como "[preencher]"). | O registro não foi feito antes do commit da Parte 1. | Não é possível comprovar as mudanças feitas a partir do pré-teste. |
+| 12 | **Confiabilidade abaixo do previsto**: PP com α = 0,57 e QL com α = 0,60 (meta ≥ 0,70). Para CF, α = 0,79. | Sem a recodificação, o item invertido C4 tem correlação item-total ≈ 0,14, e remover C4 elevaria o α de PP para 0,68. O mesmo vale para C8 em QL, que iria para 0,64. Itens invertidos costumam ser mal lidos em amostras pequenas. | Os escores PP e QL foram mantidos como no protocolo, mas devem ser interpretados com cautela. As conclusões sobre CF são as mais sólidas. |
+| 13 | **Anonimização de A6**: uma resposta de texto livre com o nome de uma possível empresa foi substituída por "Outro setor (anonimizado)" em `dados/respostas.csv`. | Previsto na seção de LGPD do protocolo. | O export original (zip) não é versionado. Nenhuma análise usa A6 de forma inferencial. |
 
 ## Limitações
 
 - **Não resposta e autosseleção:** quem se interessa pelo tema tende a responder mais; a amostra pode superestimar o uso e a percepção positiva da IA.
 - **Medida subjetiva:** os construtos medem *percepção* de produtividade e qualidade, não desempenho real.
 - **Desejabilidade social:** itens como a frequência de revisão do código podem ser inflados.
-- **Generalização:** amostra por conveniência concentrada nas redes dos integrantes; as conclusões valem para a amostra, dentro da margem de erro relatada.
+- **Generalização:** amostra por conveniência concentrada nos canais de divulgação de um único integrante; as conclusões valem para a amostra, dentro da margem de erro relatada.
 - **Poder estatístico:** com subgrupos pequenos, a ausência de significância não indica ausência de efeito.
+- **Amostra muito pequena (n = 20):** todas as conclusões são exploratórias. Uma margem de ±21,9 p.p. significa que uma proporção como "75% concordam" é compatível com valores entre cerca de 53% e 97%.
+- **Viés de sobrevivência no filtro B1:** nenhum respondente válido declarou não usar IA (100% de usuários). Não é possível estimar a adoção na população.
