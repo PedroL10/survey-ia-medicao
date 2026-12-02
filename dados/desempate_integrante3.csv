@@ -1,0 +1,9 @@
+id,pergunta,resposta,opcao_A,opcao_B,categoria_final
+4,D1,Economizar tempo e evitar trabalho manual repetitivo.,Tarefas repetitivas / automação,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+15,D1,Tirar ideias do papel e lidar com partes chatas,Tarefas repetitivas / automação,Apoio a planejamento e ideias,Apoio a planejamento e ideias
+14,D2,Aplicações em produção com maior vulnerabilidade e perda de proficiência por parte dos programadores pela redução de esforço técnico.,Dependência / perda de aprendizado,Segurança / vazamento de dados,Dependência / perda de aprendizado
+18,D2,"Confiar 100% no que recebe e deixar de aprender, porque buscar respostas prontas acaba sendo atrativo.   O ideal é sempre conferir e usar de fato como auxílio, tanto pra maximizar entregas quanto pra aprender.",Confiança excessiva / aceitar sem revisar,Dependência / perda de aprendizado,Dependência / perda de aprendizado
+21,D2,"Overengeering, sempre faz código fora do escopo original",Código incorreto / alucinação,Falta de contexto / requisito mal entendido,Código incorreto / alucinação
+43,D1,Agilidade em codigos template. É mais rapido só conferir o que foi feito do que fazer tudo,Velocidade / ganho de tempo,Tarefas repetitivas / automação,Velocidade / ganho de tempo
+44,D1,Historias longas sao convertidas em passo a passo detalhados com o IA,Apoio a planejamento e ideias,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+35,D2,"O risco de pular etapas e deixar de entender o código a fundo, comprometendo a qualidade a longo prazo. Além disso,  os modelos atuais ainda apresentam falta de aderência às instruções, geram documentação verbosa e aplicam abstrações inadequadas.",Código incorreto / alucinação,Dependência / perda de aprendizado,Dependência / perda de aprendizado
