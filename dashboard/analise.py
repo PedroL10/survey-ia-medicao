@@ -123,7 +123,8 @@ def ler_carimbo(serie: pd.Series) -> pd.Series:
     """Lê "2026/11/13 3:41:45 PM GMT-3" (Forms em inglês) ou "13/11/2026 15:41:45" (pt-BR), em horário de Brasília."""
     s = serie.astype(str).str.replace(r"\s*GMT[-+]\d+$", "", regex=True)
     t = pd.to_datetime(s, format="%Y/%m/%d %I:%M:%S %p", errors="coerce")
-    return t.fillna(pd.to_datetime(s, format="%d/%m/%Y %H:%M:%S", errors="coerce"))
+    t = t.fillna(pd.to_datetime(s, format="%d/%m/%Y %H:%M:%S", errors="coerce"))
+    return t.fillna(pd.to_datetime(s, format="ISO8601", errors="coerce"))
 
 
 NUMEROS = {"um": 1, "uma": 1, "dois": 2, "duas": 2, "tres": 3, "quatro": 4, "cinco": 5, "seis": 6,
@@ -188,7 +189,8 @@ def preparar(bruto: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
 
     df["A4"] = canonico(df["A4"], ESCALA_A4)
     df["A5"] = canonico(df["A5"], ESCALA_A5 + ["Não sei"])
-    df["B5"] = canonico(df["B5"], ["Sim, permite o uso", "Sim, restringe ou proíbe o uso", "Não tem política", "Não sei"])
+    df["B5"] = canonico(df["B5"], ["Sim, permite o uso", "Sim, restringe ou proíbe o uso", "Não há política", "Não sei"],
+                        {"nao tem politica": "Não há política"})
     df["B2"] = canonico(df["B2"], ESCALA_B2)
     df["C11"] = canonico(df["C11"], ESCALA_C11)
     df["A6"] = canonico(df["A6"], ["Empresa de produto de software", "Consultoria/ serviços de TI", "Startup",

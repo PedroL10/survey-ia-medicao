@@ -509,6 +509,11 @@ with abas[4]:
                   help="Meta do protocolo: ≥ 0,60")
         st.warning("ALERTA: o codificador 2 foi uma IA (Claude), porque o trabalho foi feito por um único integrante. "
                    "O codificador 1 é humano; nas divergências, prevalece a categoria do codificador humano.")
+        faltam = int(cod["codificador1"].isna().sum())
+        if faltam:
+            st.error(f"{faltam} trechos ainda sem codificador 1 (humano): o kappa acima usa só os trechos com os dois "
+                     "codificadores, e a categoria final desses trechos é provisória (ALERTA: a da IA). "
+                     "Preencha dados/codificar_aqui.csv e rode dev/juntar_codificacao.py.")
         for perg, titulo in [("D1", "Principal benefício"), ("D2", "Principal problema ou risco")]:
             s = cod.loc[cod["pergunta"] == perg, "final"]
             if len(s):
