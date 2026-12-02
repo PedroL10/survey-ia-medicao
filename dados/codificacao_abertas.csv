@@ -8,7 +8,7 @@ id,pergunta,codificador1,codificador2,consenso,final,codificador_ia
 12,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,,Velocidade / ganho de tempo,Velocidade / ganho de tempo
 13,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,,Velocidade / ganho de tempo,Velocidade / ganho de tempo
 14,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,,Velocidade / ganho de tempo,Velocidade / ganho de tempo
-15,D1,Tarefas repetitivas / automação,Apoio a planejamento e ideias,Tarefas repetitivas / automação,Tarefas repetitivas / automação,Tarefas repetitivas / automação
+15,D1,Tarefas repetitivas / automação,Apoio a planejamento e ideias,Apoio a planejamento e ideias,Apoio a planejamento e ideias,Tarefas repetitivas / automação
 18,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,,Velocidade / ganho de tempo,Velocidade / ganho de tempo
 21,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,,Velocidade / ganho de tempo,Velocidade / ganho de tempo
 26,D1,Tarefas repetitivas / automação,Tarefas repetitivas / automação,,Tarefas repetitivas / automação,Tarefas repetitivas / automação
@@ -23,7 +23,7 @@ id,pergunta,codificador1,codificador2,consenso,final,codificador_ia
 10,D2,Confiança excessiva / aceitar sem revisar,Confiança excessiva / aceitar sem revisar,,Confiança excessiva / aceitar sem revisar,Confiança excessiva / aceitar sem revisar
 12,D2,Segurança / vazamento de dados,Segurança / vazamento de dados,,Segurança / vazamento de dados,Segurança / vazamento de dados
 13,D2,Segurança / vazamento de dados,Segurança / vazamento de dados,,Segurança / vazamento de dados,Segurança / vazamento de dados
-14,D2,Dependência / perda de aprendizado,Segurança / vazamento de dados,Segurança / vazamento de dados,Segurança / vazamento de dados,Segurança / vazamento de dados
+14,D2,Dependência / perda de aprendizado,Segurança / vazamento de dados,Dependência / perda de aprendizado,Dependência / perda de aprendizado,Segurança / vazamento de dados
 15,D2,Código incorreto / alucinação,Código incorreto / alucinação,,Código incorreto / alucinação,Código incorreto / alucinação
 16,D2,Código incorreto / alucinação,Código incorreto / alucinação,,Código incorreto / alucinação,Código incorreto / alucinação
 18,D2,Dependência / perda de aprendizado,Confiança excessiva / aceitar sem revisar,Dependência / perda de aprendizado,Dependência / perda de aprendizado,Dependência / perda de aprendizado
@@ -38,8 +38,8 @@ id,pergunta,codificador1,codificador2,consenso,final,codificador_ia
 39,D1,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento,,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento
 40,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,,Velocidade / ganho de tempo,Velocidade / ganho de tempo
 41,D1,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento,,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento
-43,D1,Velocidade / ganho de tempo,Tarefas repetitivas / automação,Tarefas repetitivas / automação,Tarefas repetitivas / automação,Tarefas repetitivas / automação
-44,D1,Velocidade / ganho de tempo,Apoio a planejamento e ideias,Apoio a planejamento e ideias,Apoio a planejamento e ideias,Apoio a planejamento e ideias
+43,D1,Velocidade / ganho de tempo,Tarefas repetitivas / automação,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Tarefas repetitivas / automação
+44,D1,Velocidade / ganho de tempo,Apoio a planejamento e ideias,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Apoio a planejamento e ideias
 49,D1,Apoio a planejamento e ideias,Apoio a planejamento e ideias,,Apoio a planejamento e ideias,Qualidade do código
 50,D1,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento,,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento
 51,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,,Velocidade / ganho de tempo,Velocidade / ganho de tempo
