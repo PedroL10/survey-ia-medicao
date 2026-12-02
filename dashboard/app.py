@@ -507,7 +507,8 @@ with abas[4]:
         k = an.cohen_kappa(cod["codificador1"], cod["codificador2"])
         st.metric("Concordância entre codificadores (kappa de Cohen)", num(k) if not np.isnan(k) else "—",
                   help="Meta do protocolo: ≥ 0,60")
-        st.warning("ALERTA: os codificadores 1 e 2 são humanos e codificaram de forma independente; as divergências (8 de 58 trechos) foram desempatadas por um terceiro codificador humano. A IA (Claude) também codificou todos os trechos, mas só como verificação complementar: sua categoria não define o resultado final.")
+        st.caption("Dois codificadores humanos codificaram os trechos de forma independente; as divergências "
+                   "(8 de 58) foram resolvidas por um terceiro codificador. Detalhes no desvio 10 da aba Metodologia.")
         faltam = int(cod["codificador1"].isna().sum())
         if faltam:
             st.error(f"{faltam} trechos ainda sem codificador 1 (humano): o kappa acima usa só os trechos com os dois "
