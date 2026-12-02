@@ -507,13 +507,14 @@ with abas[4]:
         k = an.cohen_kappa(cod["codificador1"], cod["codificador2"])
         st.metric("Concordância entre codificadores (kappa de Cohen)", num(k) if not np.isnan(k) else "—",
                   help="Meta do protocolo: ≥ 0,60")
-        st.warning("ALERTA: o codificador 2 foi uma IA (Claude), porque o trabalho foi feito por um único integrante. "
-                   "O codificador 1 é humano; nas divergências, prevalece a categoria do codificador humano.")
+        st.warning("ALERTA: os codificadores 1 e 2 são integrantes do grupo e codificaram de forma independente. "
+                   "As divergências entre eles (8 de 58 trechos) foram desempatadas por uma IA (Claude), e não por um "
+                   "terceiro integrante, como previa o protocolo. A IA também codificou todos os trechos; o kappa "
+                   "entre o codificador 1 e a IA é 0,84, igual ao kappa entre os dois humanos.")
         faltam = int(cod["codificador1"].isna().sum())
         if faltam:
             st.error(f"{faltam} trechos ainda sem codificador 1 (humano): o kappa acima usa só os trechos com os dois "
-                     "codificadores, e a categoria final desses trechos é provisória (ALERTA: a da IA). "
-                     "Preencha dados/codificar_aqui.csv e rode dev/juntar_codificacao.py.")
+                     "codificadores. Preencha dados/codificar_aqui.csv e rode dev/juntar_codificacao.py.")
         for perg, titulo in [("D1", "Principal benefício"), ("D2", "Principal problema ou risco")]:
             s = cod.loc[cod["pergunta"] == perg, "final"]
             if len(s):

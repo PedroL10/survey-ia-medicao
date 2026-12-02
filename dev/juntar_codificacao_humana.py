@@ -14,6 +14,9 @@ Executar a partir da raiz do repositório:
 
     .venv\\Scripts\\python.exe dev\\juntar_codificacao_humana.py
 
+Opção --desempate-ia: nas divergências humano x humano ainda sem consenso, a categoria da IA
+(codificador_ia) é usada como desempate (preenche a coluna consenso).
+
 Para testar com cópias dos arquivos em outra pasta: passe a pasta como argumento (ela deve ter dados/).
 """
 import sys
@@ -21,7 +24,9 @@ from pathlib import Path
 
 import pandas as pd
 
-RAIZ = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+DESEMPATE_IA = "--desempate-ia" in sys.argv
+RAIZ = Path(ARGS[0]) if ARGS else Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "dashboard"))
 import analise as an  # noqa: E402
 
@@ -67,6 +72,10 @@ if "consenso" not in cod.columns:
     cod["consenso"] = pd.NA
 
 cod["codificador2"] = [humano2[k] for k in chaves]
+cod["consenso"] = cod["consenso"].astype("object")  # coluna vazia é lida como número
+if DESEMPATE_IA:  # critério de desempate adotado: nas divergências humano x humano, vale a categoria da IA
+    sem = cod["consenso"].isna() & (cod["codificador1"] != cod["codificador2"])
+    cod.loc[sem, "consenso"] = cod.loc[sem, "codificador_ia"]
 cod["final"] = cod["consenso"].fillna(cod["codificador1"])
 cod = cod[["id", "pergunta", "codificador1", "codificador2", "consenso", "final", "codificador_ia"]]
 cod.to_csv(arq_cod, index=False, encoding="utf-8")
