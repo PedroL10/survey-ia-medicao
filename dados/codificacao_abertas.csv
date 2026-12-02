@@ -33,27 +33,27 @@ id,pergunta,codificador1,codificador2,final
 30,D2,Segurança / vazamento de dados,Segurança / vazamento de dados,Segurança / vazamento de dados
 31,D2,Impacto no emprego,Impacto no emprego,Impacto no emprego
 33,D2,Custo,Custo,Custo
-35,D1,,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento
-36,D1,,Velocidade / ganho de tempo,Velocidade / ganho de tempo
-39,D1,,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento
-40,D1,,Velocidade / ganho de tempo,Velocidade / ganho de tempo
-41,D1,,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento
-43,D1,,Tarefas repetitivas / automação,Tarefas repetitivas / automação
-44,D1,,Apoio a planejamento e ideias,Apoio a planejamento e ideias
-49,D1,,Qualidade do código,Qualidade do código
-50,D1,,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento
-51,D1,,Velocidade / ganho de tempo,Velocidade / ganho de tempo
-52,D1,,Velocidade / ganho de tempo,Velocidade / ganho de tempo
-53,D1,,Velocidade / ganho de tempo,Velocidade / ganho de tempo
-35,D2,,Dependência / perda de aprendizado,Dependência / perda de aprendizado
-36,D2,,Código incorreto / alucinação,Código incorreto / alucinação
-39,D2,,Código incorreto / alucinação,Código incorreto / alucinação
-40,D2,,Falta de contexto / requisito mal entendido,Falta de contexto / requisito mal entendido
-41,D2,,Segurança / vazamento de dados,Segurança / vazamento de dados
-43,D2,,Falta de contexto / requisito mal entendido,Falta de contexto / requisito mal entendido
-44,D2,,Nenhum problema percebido,Nenhum problema percebido
-49,D2,,Código incorreto / alucinação,Código incorreto / alucinação
-50,D2,,Confiança excessiva / aceitar sem revisar,Confiança excessiva / aceitar sem revisar
-51,D2,,Segurança / vazamento de dados,Segurança / vazamento de dados
-52,D2,,Confiança excessiva / aceitar sem revisar,Confiança excessiva / aceitar sem revisar
-53,D2,,Dependência / perda de aprendizado,Dependência / perda de aprendizado
+35,D1,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento
+36,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+39,D1,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento
+40,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+41,D1,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento
+43,D1,Velocidade / ganho de tempo,Tarefas repetitivas / automação,Velocidade / ganho de tempo
+44,D1,Velocidade / ganho de tempo,Apoio a planejamento e ideias,Velocidade / ganho de tempo
+49,D1,Apoio a planejamento e ideias,Qualidade do código,Apoio a planejamento e ideias
+50,D1,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento,Aprendizado / ampliar conhecimento
+51,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+52,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+53,D1,Velocidade / ganho de tempo,Velocidade / ganho de tempo,Velocidade / ganho de tempo
+35,D2,Código incorreto / alucinação,Dependência / perda de aprendizado,Código incorreto / alucinação
+36,D2,Código incorreto / alucinação,Código incorreto / alucinação,Código incorreto / alucinação
+39,D2,Código incorreto / alucinação,Código incorreto / alucinação,Código incorreto / alucinação
+40,D2,Falta de contexto / requisito mal entendido,Falta de contexto / requisito mal entendido,Falta de contexto / requisito mal entendido
+41,D2,Segurança / vazamento de dados,Segurança / vazamento de dados,Segurança / vazamento de dados
+43,D2,Falta de contexto / requisito mal entendido,Falta de contexto / requisito mal entendido,Falta de contexto / requisito mal entendido
+44,D2,Nenhum problema percebido,Nenhum problema percebido,Nenhum problema percebido
+49,D2,Código incorreto / alucinação,Código incorreto / alucinação,Código incorreto / alucinação
+50,D2,Dependência / perda de aprendizado,Confiança excessiva / aceitar sem revisar,Dependência / perda de aprendizado
+51,D2,Segurança / vazamento de dados,Segurança / vazamento de dados,Segurança / vazamento de dados
+52,D2,Confiança excessiva / aceitar sem revisar,Confiança excessiva / aceitar sem revisar,Confiança excessiva / aceitar sem revisar
+53,D2,Dependência / perda de aprendizado,Dependência / perda de aprendizado,Dependência / perda de aprendizado
